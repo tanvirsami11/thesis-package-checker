@@ -19,7 +19,7 @@ h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}
 .card{background:#fff;border:1px solid #DCE9E4;border-radius:18px;padding:22px;margin:18px 0;
   box-shadow:0 2px 14px rgba(11,46,42,.05)}
 label{display:block;font-weight:700;margin:0 0 8px}
-select,input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #C9DAD4;
+select,input[type=text],input[type=search],textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #C9DAD4;
   border-radius:12px;background:#fff;color:#0B2E2A}
 select:focus,input:focus,textarea:focus{outline:2px solid #0E7C6B;outline-offset:1px}
 .detail{color:#5C7370;font-size:14px;line-height:1.5;margin-top:8px}
@@ -50,3 +50,10 @@ footer a{color:#0B2E2A}
 nav.unis{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 nav.unis a{background:#fff;border:1.5px solid #C9DAD4;color:#0B2E2A;border-radius:999px;
   padding:8px 16px;text-decoration:none;font-weight:700}
+
+/* Pack picker: search + dropdown, styled as one clean control (not raw HTML listbox) */
+#packSearch{margin-bottom:8px}
+#packCount{margin:0 0 8px;font-size:13px}
+#pack{appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:600;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230B2E2A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
