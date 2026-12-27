@@ -231,7 +231,8 @@
   }
   var AI_WORDS = ["mesterséges intelligencia", "mesterse\u0301ges intelligencia", "artificial intelligence",
     "ai-használat", "ai hasznalat", "ai-use", "ai use declaration", "generatív", "generativ",
-    "chatgpt", "nyilatkozat az ai", "ai nyilatkozat"];
+    "chatgpt", "nyilatkozat az ai", "ai nyilatkozat", "mesterseges intelligencia",
+    "ai-eszkoz", "ai eszkoz", "generativ mesterseges"];
   var ORIG_WORDS = ["eredetiségi nyilatkozat", "eredetisegi nyilatkozat", "originality declaration",
     "plágium", "plagium", "saját munkám", "sajat munkam", "önálló munkám", "onallo munkam",
     "declaration of originality", "i declare that"];
