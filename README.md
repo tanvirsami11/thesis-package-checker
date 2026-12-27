@@ -15,12 +15,14 @@ ping (`/ping/check-done`, no file data) measures completed checks.
 
 ## Rule packs (verified on official pages, 2026-12-27)
 
-- ELTE BTK — 1 file ZIP/PDF, 200 MB, AI declaration inside thesis, abstract ≤500 chars
-- ELTE IK — 1 file PDF/ZIP, 200 MB, signed AI declaration separate file in ZIP
-- BME VIK — Diplomaterv Portál (not Neptun), thesis+attachment each ≤15 MB
-- BME ÉMK — edu.epito.bme.hu, max 2 PDFs, 50 MB, searchable PDF required
-- Corvinus (IR BA 2026/27) — Neptun PDF, filename pattern, declarations in Neptun
-- Generic — size/password/text-layer/declaration scan for any university
+53 packs covering all Hungarian universities, PTE first (Tanvir's institute):
+PTE TTK/KTK/BTK/MIK, ELTE BTK/IK, BME VIK/ÉMK, Corvinus IR, BGE, DE, DUE,
+EKE, KJE, KRE BTK, MATE, ME (verification pending — official pages
+unreachable), METU, Milton Friedman, NJE, NYE, ÓE, PE, PPKE BTK, SE, SOE,
+SZE, SZTE, plus an international/any-university general check. Many
+faculties do not use Neptun (SZTE Modulo, DE DEA, SZE library portal, ÓE
+Diplomamunka Portál, BGE Moodle/CoSpace, BME portals) — packs are labelled
+by their real portal. Full list: https://thesis.danubeledger.com/universities/
 
 Unverified rules stay `null` in `site/assets/rules.js` and are shown as
 "check your faculty" — unknown is never treated as pass. Each pack carries
