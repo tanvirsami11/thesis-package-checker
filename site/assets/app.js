@@ -12,6 +12,8 @@
       title: "Szakdolgozat-csomag ellenőrző",
       sub: "Ellenőrizd a Neptunba feltöltendő csomagot feltöltés előtt — fájlnév, méret, jelszó, szövegréteg, nyilatkozat. A fájlod nem hagyja el a böngésződet.",
       uni: "Egyetem / szabálycsomag",
+      searchPh: "Keress egyetemre vagy karra — pl. PTE, SZTE, informatika…",
+      packsWord: "szabálycsomag", noMatch: "Nincs találat — próbáld rövidebb kereséssel, vagy válaszd az általános ellenőrzést.",
       drop: "Húzd ide a szakdolgozat PDF-et vagy ZIP csomagot",
       dropOr: "vagy kattints a fájl kiválasztásához",
       privacy: "100% böngészőben fut. A fájlodat nem töltjük fel és nem tároljuk — csak egy névtelen számláló-jelzést küldünk, hogy mérjük, hány ellenőrzés történt.",
@@ -58,6 +60,8 @@
       title: "Thesis Package Checker",
       sub: "Check your Neptun thesis upload package before you submit — filename, size, password, text layer, declarations. Your file never leaves your browser.",
       uni: "University / rule pack",
+      searchPh: "Search university or faculty — e.g. PTE, SZTE, informatics…",
+      packsWord: "rule packs", noMatch: "No match — try a shorter search, or pick the general check.",
       drop: "Drop your thesis PDF or ZIP package here",
       dropOr: "or click to choose a file",
       privacy: "Runs 100% in your browser. Your file is never uploaded or stored — we only send an anonymous counter ping so we can measure how many checks happen.",
@@ -129,15 +133,29 @@
     if (currentFile) runChecks(currentFile);
   }
 
+  // Search filter: 53 packs are too many for a plain dropdown, so typing
+  // narrows the visible list (name in both languages + pack id, accent-free).
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function fillPacks() {
     var sel = $("pack"), keep = sel.value || new URLSearchParams(location.search).get("pack");
+    var q = norm($("packSearch") ? $("packSearch").value : "");
     sel.innerHTML = "";
+    var shown = 0;
     packs.forEach(function (p) {
+      var hay = norm(p.id + " " + (p.name.hu || "") + " " + (p.name.en || ""));
+      if (q && hay.indexOf(q) === -1) return;
       var o = document.createElement("option");
       o.value = p.id; o.textContent = p.name[lang] || p.name.hu;
-      sel.appendChild(o);
+      sel.appendChild(o); shown++;
     });
-    if (keep) sel.value = keep;
+    if (!shown) {
+      var o2 = document.createElement("option");
+      o2.value = "generic"; o2.textContent = t.noMatch;
+      sel.appendChild(o2);
+    }
+    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+    else if (sel.options.length) sel.selectedIndex = 0;
+    if ($("packCount")) $("packCount").textContent = shown + " / " + packs.length + " " + t.packsWord;
     packNote();
   }
   function pack() {
@@ -362,6 +380,7 @@
   // ---- wiring -------------------------------------------------------------
   $("langHu").onclick = function () { lang = "hu"; t = STR.hu; localStorage.setItem("tpc-lang", lang); applyLang(); };
   $("langEn").onclick = function () { lang = "en"; t = STR.en; localStorage.setItem("tpc-lang", lang); applyLang(); };
+  $("packSearch").oninput = function () { fillPacks(); };
   $("pack").onchange = function () { packNote(); updateBuilder(); updateAbstract(); if (currentFile) runChecks(currentFile); };
   ["inNeptun", "inName", "inYear", "inSem", "inProgramme"].forEach(function (id) { $(id).oninput = updateBuilder; });
   $("abstract").oninput = updateAbstract;

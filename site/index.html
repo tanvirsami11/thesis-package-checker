@@ -11,7 +11,7 @@
 <meta property="og:title" content="Szakdolgozat-csomag ellenőrző — minden magyar egyetem">
 <meta property="og:description" content="Fájlnév, méret, jelszó, szövegréteg, nyilatkozat — ellenőrizd a csomagot feltöltés előtt. A fájlod nem hagyja el a böngésződet.">
 <meta property="og:url" content="https://thesis.danubeledger.com/">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Szakdolgozat-csomag ellenőrző",
 "url":"https://thesis.danubeledger.com/","applicationCategory":"EducationalApplication",
@@ -34,12 +34,14 @@
   <h1 data-i18n="title">Szakdolgozat-csomag ellenőrző</h1>
   <p class="sub" data-i18n="sub">Ellenőrizd a Neptunba feltöltendő csomagot feltöltés előtt.</p>
   <nav class="unis" aria-label="Universities">
-    <a href="/universities/">Összes egyetem</a><a href="/elte/">ELTE</a><a href="/bme/">BME</a><a href="/corvinus/">Corvinus</a><a href="/en/">English</a>
+    <a href="/universities/">← Összes egyetem (53 csomag)</a><a href="/?pack=pte-ttk">PTE</a><a href="/elte/">ELTE</a><a href="/bme/">BME</a><a href="/corvinus/">Corvinus</a><a href="/en/">English</a>
   </nav>
 
   <section class="card">
-    <label for="pack" data-i18n="uni">Egyetem / szabálycsomag</label>
-    <select id="pack"></select>
+    <label for="packSearch" data-i18n="uni">Egyetem / szabálycsomag</label>
+    <input id="packSearch" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Keress egyetemre vagy karra — pl. PTE, SZTE, informatika…">
+    <p class="detail" id="packCount"></p>
+    <select id="pack" size="6"></select>
     <p class="detail" id="packNote"></p>
   </section>
 
@@ -92,7 +94,7 @@
   <p data-i18n="disclaimer">Ez egy független segédeszköz, nem az egyetem hivatalos oldala.</p>
   <p>Danube Ledger · <a href="mailto:hello@danubeledger.com">hello@danubeledger.com</a></p>
 </footer>
-<script src="/assets/rules.js"></script>
-<script src="/assets/app.js"></script>
+<script src="/assets/rules.js?v=3"></script>
+<script src="/assets/app.js?v=3"></script>
 </body>
 </html>
