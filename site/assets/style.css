@@ -1,0 +1,52 @@
+/* Brand: Danube Ledger identity (workspace/brand/brand-identity.md).
+   Compact vibrant teal header strip, no gradient, no brand colour in the
+   body except buttons, Plus Jakarta Sans, phone-first. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;background:#F7FAF8;color:#0B2E2A}
+header{background:#0E7C6B;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .brand{font-weight:800;font-size:18px;letter-spacing:-.02em}
+header .tag{font-size:13px;opacity:.92}
+header .spacer{flex:1}
+.lang button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);
+  border-radius:999px;padding:5px 14px;font:inherit;font-weight:700;cursor:pointer}
+.lang button.active{background:#fff;color:#0E7C6B}
+main{max-width:860px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}
+.sub{color:#3d5551;font-size:17px;line-height:1.55;margin:0 0 8px}
+.pill{display:inline-block;background:#E8F0ED;color:#0B2E2A;border:1px solid #DCE9E4;
+  border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.card{background:#fff;border:1px solid #DCE9E4;border-radius:18px;padding:22px;margin:18px 0;
+  box-shadow:0 2px 14px rgba(11,46,42,.05)}
+label{display:block;font-weight:700;margin:0 0 8px}
+select,input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #C9DAD4;
+  border-radius:12px;background:#fff;color:#0B2E2A}
+select:focus,input:focus,textarea:focus{outline:2px solid #0E7C6B;outline-offset:1px}
+.detail{color:#5C7370;font-size:14px;line-height:1.5;margin-top:8px}
+.detail.over{color:#B23A26;font-weight:700}
+#drop{border:2.5px dashed #9DB8B1;border-radius:18px;padding:38px 18px;text-align:center;
+  cursor:pointer;background:#FBFDFC}
+#drop.over{border-color:#0E7C6B;background:#EFF6F3}
+#drop .big{font-size:19px;font-weight:800;margin-bottom:6px}
+#drop .small{color:#5C7370}
+.privacy{font-weight:700;margin-top:14px}
+.btn{background:#0E7C6B;color:#fff;border:0;border-radius:999px;padding:13px 24px;
+  font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:27px}}
+.built{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;word-break:break-all;margin:6px 0 14px}
+.row{display:flex;gap:14px;padding:13px 0;border-top:1px solid #E4EEEA;align-items:flex-start}
+.badge{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;margin-top:2px}
+.badge.pass{background:#E2F2E9;color:#14663C}
+.badge.warn{background:#FBF0D9;color:#8A5A00}
+.badge.fail{background:#FBE7E2;color:#B23A26}
+.badge.unknown{background:#E8ECEB;color:#45554F}
+.summary{font-weight:800;font-size:17px;margin:4px 0 8px}
+.summary.ok{color:#14663C}.summary.bad{color:#B23A26}
+.price{font-size:22px;font-weight:800;margin:0 0 6px}
+footer{max-width:860px;margin:0 auto;padding:0 18px 40px;color:#5C7370;font-size:14px;line-height:1.6}
+footer a{color:#0B2E2A}
+nav.unis{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+nav.unis a{background:#fff;border:1.5px solid #C9DAD4;color:#0B2E2A;border-radius:999px;
+  padding:8px 16px;text-decoration:none;font-weight:700}

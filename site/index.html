@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szakdolgozat-csomag ellenőrző — Neptun feltöltés előtt | Danube Ledger</title>
+<meta name="description" content="Ingyenes szakdolgozat-csomag ellenőrző Neptun feltöltés előtt: fájlnév, méretkorlát, jelszó, szövegréteg, AI- és eredetiségi nyilatkozat. A fájl nem hagyja el a böngészőt. ELTE, BME, Corvinus szabálycsomagok forrással.">
+<link rel="canonical" href="https://thesis.danubeledger.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danube Ledger">
+<meta property="og:title" content="Szakdolgozat-csomag ellenőrző — Neptun feltöltés előtt">
+<meta property="og:description" content="Fájlnév, méret, jelszó, szövegréteg, nyilatkozat — ellenőrizd a csomagot feltöltés előtt. A fájlod nem hagyja el a böngésződet.">
+<meta property="og:url" content="https://thesis.danubeledger.com/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Szakdolgozat-csomag ellenőrző",
+"url":"https://thesis.danubeledger.com/","applicationCategory":"EducationalApplication",
+"operatingSystem":"Web","inLanguage":["hu","en"],
+"offers":{"@type":"Offer","price":"0","priceCurrency":"HUF"},
+"description":"In-browser checker for Hungarian Neptun thesis submission packages: filename, size limit, password, text layer, AI-use and originality declarations."}
+</script>
+</head>
+<body>
+<header>
+  <span class="brand">Danube Ledger</span>
+  <span class="tag" data-i18n="free">Ingyenes ellenőrzés · regisztráció nélkül</span>
+  <span class="spacer"></span>
+  <span class="lang">
+    <button id="langHu" type="button">HU</button>
+    <button id="langEn" type="button">EN</button>
+  </span>
+</header>
+<main>
+  <h1 data-i18n="title">Szakdolgozat-csomag ellenőrző</h1>
+  <p class="sub" data-i18n="sub">Ellenőrizd a Neptunba feltöltendő csomagot feltöltés előtt.</p>
+  <nav class="unis" aria-label="Universities">
+    <a href="/elte/">ELTE</a><a href="/bme/">BME</a><a href="/corvinus/">Corvinus</a><a href="/en/">English</a>
+  </nav>
+
+  <section class="card">
+    <label for="pack" data-i18n="uni">Egyetem / szabálycsomag</label>
+    <select id="pack"></select>
+    <p class="detail" id="packNote"></p>
+  </section>
+
+  <section class="card">
+    <div id="drop" role="button" tabindex="0">
+      <div class="big" data-i18n="drop">Húzd ide a szakdolgozat PDF-et vagy ZIP csomagot</div>
+      <div class="small" data-i18n="dropOr">vagy kattints a fájl kiválasztásához</div>
+    </div>
+    <input id="file" type="file" accept=".pdf,.zip,application/pdf,application/zip" hidden>
+    <p class="privacy" data-i18n="privacy">100% böngészőben fut. A fájlodat nem töltjük fel és nem tároljuk — csak egy névtelen számláló-jelzést küldünk.</p>
+  </section>
+
+  <section class="card" id="reportBox" style="display:none">
+    <h2 data-i18n="report">Ellenőrzési eredmény</h2>
+    <div id="results"><p class="detail" data-i18n="noFile">Még nincs fájl kiválasztva.</p></div>
+  </section>
+
+  <section class="card" id="builderBox" style="display:none">
+    <h2 data-i18n="builder">Fájlnév-készítő</h2>
+    <div class="grid">
+      <div><label for="inNeptun" data-i18n="neptun">Neptun-kód</label>
+        <input id="inNeptun" type="text" autocomplete="off" placeholder="ABC123"></div>
+      <div><label for="inName" data-i18n="name">Név (ékezet nélkül)</label>
+        <input id="inName" type="text" autocomplete="off" placeholder="Kiss_Anna"></div>
+      <div><label for="inYear" data-i18n="year">Tanév (pl. 2025_26)</label>
+        <input id="inYear" type="text" autocomplete="off" placeholder="2025_26"></div>
+      <div><label for="inSem" data-i18n="sem">Félév (1 vagy 2)</label>
+        <input id="inSem" type="text" autocomplete="off" placeholder="2"></div>
+      <div><label for="inProgramme" data-i18n="programme">Szak kódja (Corvinus, pl. IEB)</label>
+        <input id="inProgramme" type="text" autocomplete="off" placeholder="IEB"></div>
+    </div>
+    <p class="detail" data-i18n="builtName">Javasolt fájlnév</p>
+    <p class="built" id="builtName">—</p>
+    <button class="btn" id="dlRenamed" type="button" disabled data-i18n="downloadRenamed">Letöltés javított fájlnévvel</button>
+  </section>
+
+  <section class="card">
+    <label for="abstract" data-i18n="abstract">Absztrakt / kulcsszavak hossza</label>
+    <textarea id="abstract" rows="4" data-i18n-ph="abstractPh" placeholder="Illeszd be ide az absztraktot vagy a kulcsszavakat…"></textarea>
+    <p class="detail" id="abstractCount"></p>
+  </section>
+
+  <section class="card">
+    <p class="price" data-i18n="priceTitle">Teljes csomag-javítás: 1 490 Ft egyszeri</p>
+    <p class="sub" data-i18n="priceText">A teljes jelentés + kész, helyes nevű csomag egyben.</p>
+    <p><a class="btn" href="mailto:hello@danubeledger.com?subject=Thesis%20Package%20Checker%20%E2%80%94%20full%20package%20fix%20(1490%20Ft)" data-i18n="priceBtn">Érdekel — írok e-mailt</a></p>
+  </section>
+</main>
+<footer>
+  <p data-i18n="disclaimer">Ez egy független segédeszköz, nem az egyetem hivatalos oldala.</p>
+  <p>Danube Ledger · <a href="mailto:hello@danubeledger.com">hello@danubeledger.com</a></p>
+</footer>
+<script src="/assets/rules.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
